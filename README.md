@@ -1,235 +1,244 @@
-# Sentiment Analysis NLP
+# 😊 EmotionAI – NLP Based Emotion Detection
 
-A machine learning-based Natural Language Processing project for analyzing text and predicting the associated emotion.
+EmotionAI is a Machine Learning and Natural Language Processing (NLP) project that analyzes user-provided text and predicts the emotion associated with it.
 
-The project uses a trained machine learning classification model, Bag of Words text vectorization, a FastAPI backend for serving predictions, and a Streamlit frontend for interacting with the model.
+The application uses a trained machine learning classification model and Bag of Words (BoW) vectorization to process text and identify emotions. It combines a **FastAPI backend** for prediction services with a **Streamlit frontend** for an interactive user experience.
 
-## 🚀 Features
+## ✨ Features
 
-* Text-based emotion prediction
-* Natural Language Processing pipeline
-* Bag of Words text vectorization
-* Trained machine learning classification model
-* FastAPI REST API
-* Streamlit interactive frontend
-* Clean and responsive light-themed UI
-* Emotion-specific icons
-* Confidence breakdown for all predicted emotions
-* Probability visualization using progress bars
-* API testing with Postman
-* Separate frontend and backend architecture
+- **Text-Based Emotion Detection:** Predict emotions from user-provided text.
+- **Natural Language Processing:** Process and transform text into numerical features.
+- **Bag of Words Vectorization:** Convert text into numerical representations using a trained vectorizer.
+- **Machine Learning Classification:** Predict emotions using a trained classification model.
+- **FastAPI Backend:** Expose predictions through a REST API.
+- **Streamlit Frontend:** Interactive interface for entering text and viewing predictions.
+- **Confidence Breakdown:** Display probability scores for different emotion categories.
+- **Probability Visualization:** Represent prediction probabilities using progress bars.
+- **Emotion Indicators:** Display emotion-specific icons for better visualization.
+- **API Testing:** Test backend endpoints using Postman.
+
+## 🧠 Supported Emotions
+
+The application identifies emotions such as:
+
+| Emotion  | Indicator |
+|----------|-----------|
+| Happy    | 😊       |
+| Joy      | 😄       |
+| Sadness  | 😢       |
+| Sad      | 😔       |
+| Anger    | 😡       |
+| Angry    | 😠       |
+| Fear     | 😨       |
+| Surprise | 😲       |
+| Love     | ❤️       |
+| Neutral  | 😐       |
+
+*The exact available labels depend on the trained model.*
 
 ## 🛠️ Tech Stack
 
-### Machine Learning / NLP
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| NLP | NLTK |
+| Machine Learning | Scikit-learn |
+| Data Manipulation | Pandas, NumPy |
+| Model Persistence | Joblib |
+| Backend | FastAPI |
+| Server | Uvicorn |
+| Data Validation | Pydantic |
+| Frontend | Streamlit |
+| API Communication | Requests |
+| API Testing | Postman |
+| Development | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* NLTK
-* Jupyter Notebook
-* Joblib
+## 🏗️ Project Architecture
 
-### Backend
+The project follows a separate frontend and backend architecture.
 
-* FastAPI
-* Uvicorn
-* Pydantic
-* Joblib
-
-### Frontend
-
-* Streamlit
-* Python
-* Requests
-* Custom CSS
-
-### Tools
-
-* Git
-* GitHub
-* Postman
-* VS Code
+```text
+             User
+               |
+               v
+       Streamlit Frontend
+            (app.py)
+               |
+               | POST /predict
+               v
+         FastAPI Backend
+          (main.py)
+               |
+               v
+       Text Preprocessing
+               |
+               v
+       Bag of Words (BoW)
+          Vectorizer
+               |
+               v
+       Trained ML Model
+               |
+               v
+       Emotion Prediction
+               |
+               v
+       Probability Scores
+               |
+               v
+        JSON Response
+               |
+               v
+       Streamlit Frontend
+               |
+               v
+       Display Prediction
+```
 
 ## 📁 Project Structure
 
 ```text
 Sentiment-Analysis-/
-
 │
 ├── backend/
-│   └── main.py
+│   └── main.py                 # FastAPI prediction backend
 │
-├── app.py
+├── app.py                      # Streamlit frontend
+├── app.ipynb                   # NLP and model training notebook
 │
-├── app.ipynb
-├── emotion_model.pkl
-├── bow_vectorizer.pkl
-├── reverse_map.pkl
-├── train.txt
-├── requirements.txt
+├── emotion_model.pkl           # Trained emotion classification model
+├── bow_vectorizer.pkl          # Saved Bag of Words vectorizer
+├── reverse_map.pkl             # Numerical label to emotion mapping
+│
+├── train.txt                   # Training dataset
+├── requirements.txt            # Python dependencies
 ├── .gitignore
 └── README.md
 ```
 
-### Project Files
+## ⚙️ Machine Learning Workflow
 
-| File                 | Description                                                             |
-| -------------------- | ----------------------------------------------------------------------- |
-| `app.py`             | Streamlit frontend for entering text and displaying emotion predictions |
-| `backend/main.py`    | FastAPI backend responsible for serving the prediction API              |
-| `app.ipynb`          | Jupyter Notebook containing the NLP and machine learning workflow       |
-| `emotion_model.pkl`  | Trained emotion classification model                                    |
-| `bow_vectorizer.pkl` | Saved Bag of Words vectorizer                                           |
-| `reverse_map.pkl`    | Mapping of numerical predictions to emotion labels                      |
-| `train.txt`          | Training dataset                                                        |
-| `requirements.txt`   | Python dependencies                                                     |
+The project follows an end-to-end NLP and machine learning pipeline.
 
-## 🧠 Machine Learning Pipeline
+### 1. Text Preprocessing
 
-The project follows the following workflow:
+User-provided text is processed before being passed to the machine learning model.
 
-```text
-Input Text
-    ↓
-Text Preprocessing
-    ↓
-Bag of Words Vectorization
-    ↓
-Trained ML Model
-    ↓
-Emotion Prediction
-    ↓
-Probability Calculation
-    ↓
-FastAPI Response
-    ↓
-Streamlit Frontend
-```
+### 2. Text Vectorization
 
-The trained model and vectorizer are saved using Joblib and loaded by the FastAPI backend.
+The Bag of Words vectorizer converts text into numerical feature representations.
 
-### Model Files
+### 3. Model Prediction
 
-| File                 | Description                                        |
-| -------------------- | -------------------------------------------------- |
-| `emotion_model.pkl`  | Trained emotion classification model               |
-| `bow_vectorizer.pkl` | Bag of Words vectorizer                            |
-| `reverse_map.pkl`    | Mapping of numerical predictions to emotion labels |
+The trained classification model predicts the emotion associated with the input text.
 
-## 🎨 Streamlit Frontend
+### 4. Probability Calculation
 
-The frontend is implemented using **Streamlit** through `app.py`.
+The application obtains probability scores for the available emotion classes.
 
-The application provides a simple interface where users can enter or paste text and analyze its associated emotion.
+### 5. Result Display
 
-### UI Features
+The predicted emotion and probability distribution are returned to the frontend and displayed using emotion-specific icons and progress bars.
 
-#### NLP Emotion Detector
+## 🔌 Backend API
 
-The application displays an `NLP EMOTION DETECTOR` header with the project name **EmotionAI**.
+The FastAPI backend exposes a prediction endpoint.
 
-#### Text Input
+### POST `/predict`
 
-Users can enter text through a large text area:
+Accepts text as input and returns the predicted emotion along with probability scores.
 
-```text
-Type or paste your sentence here...
-```
-
-#### Analyze Emotion
-
-The **✨ Analyze Emotion** button sends the entered text to the FastAPI backend.
-
-The frontend sends a `POST` request to:
-
-```text
-http://127.0.0.1:8000/predict
-```
-
-with the following JSON structure:
+**Request:**
 
 ```json
 {
-  "text": "I am very happy today"
+    "text": "I am very happy today"
 }
 ```
 
-#### Predicted Emotion
+**Example Response:**
 
-After receiving the response, the Streamlit application displays the predicted emotion with a corresponding emoji.
-
-Examples include:
-
-| Emotion  | Icon |
-| -------- | ---- |
-| Happy    | 😊   |
-| Joy      | 😄   |
-| Sadness  | 😢   |
-| Sad      | 😔   |
-| Anger    | 😡   |
-| Angry    | 😠   |
-| Fear     | 😨   |
-| Surprise | 😲   |
-| Love     | ❤️   |
-| Neutral  | 😐   |
-
-#### Confidence Breakdown
-
-The application also displays the probability associated with each emotion.
-
-Each probability is represented using a progress bar, allowing users to visually understand the model's confidence distribution.
-
-### Frontend Workflow
-
-```text
-User
- ↓
-Enter Text in Streamlit
- ↓
-Click "Analyze Emotion"
- ↓
-POST /predict
- ↓
-FastAPI Backend
- ↓
-ML Model
- ↓
-Prediction + Probabilities
- ↓
-Streamlit
- ↓
-Predicted Emotion
- ↓
-Confidence Breakdown
+```json
+{
+    "prediction": "happy",
+    "probabilities": {
+        "happy": 82.5,
+        "sad": 5.2,
+        "anger": 3.8,
+        "fear": 2.1,
+        "surprise": 4.4,
+        "neutral": 2.0
+    }
+}
 ```
 
-## ⚙️ Backend Setup
+*The values above are illustrative; actual predictions depend on the input and trained model.*
 
-### 1. Create a Virtual Environment
+## 🖥️ Streamlit Frontend
 
-Make sure Python 3.12 is installed.
+The Streamlit application provides an interactive interface where users can enter or paste text and analyze its associated emotion.
+
+### User Workflow
+
+1. Open the EmotionAI application.
+2. Enter text into the input area.
+3. Click the **Analyze Emotion** button.
+4. The frontend sends a POST request to the FastAPI backend.
+5. The backend processes the input and generates predictions.
+6. The application displays the predicted emotion and confidence breakdown.
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Python 3.12
+- pip
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/deepti3004/Sentiment-Analysis-.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd Sentiment-Analysis-
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 py -3.12 -m venv .venv
 ```
 
-Activate it on Git Bash:
+### 4. Activate the Environment
+
+**Windows – Git Bash:**
 
 ```bash
 source .venv/Scripts/activate
 ```
 
-### 2. Install Dependencies
+**Windows – Command Prompt:**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Start the FastAPI Server
+### 6. Start the FastAPI Backend
 
-From the project directory:
+Open a terminal:
 
 ```bash
 cd backend
@@ -242,233 +251,91 @@ The backend will run at:
 http://127.0.0.1:8000
 ```
 
-## 🔌 API Endpoint
+FastAPI interactive API documentation:
 
-### POST `/predict`
-
-The endpoint accepts text and returns the predicted emotion and its probability distribution.
-
-### Request
-
-```json
-{
-  "text": "I am very happy today"
-}
+```text
+http://127.0.0.1:8000/docs
 ```
 
-### Example Response
+### 7. Start the Streamlit Frontend
 
-```json
-{
-  "prediction": "happy",
-  "probabilities": {
-    "happy": 82.5,
-    "sad": 5.2,
-    "anger": 3.8,
-    "fear": 2.1,
-    "surprise": 4.4,
-    "neutral": 2.0
-  }
-}
+Open another terminal from the project root and activate the virtual environment if necessary.
+
+```bash
+streamlit run app.py
 ```
 
-The exact response depends on the trained model and backend implementation.
+The frontend will be available at:
 
-### Testing with Postman
+```text
+http://localhost:8501
+```
 
-Start the FastAPI server and create a `POST` request:
+**Important:** Keep the FastAPI backend running while using the Streamlit frontend. The frontend must communicate with the correct backend URL.
+
+## 🧪 API Testing with Postman
+
+The prediction API can also be tested independently using Postman.
+
+1. Start the FastAPI backend.
+2. Create a new POST request.
+3. Enter the endpoint:
 
 ```text
 http://127.0.0.1:8000/predict
 ```
 
-Select:
-
-```text
-Body → raw → JSON
-```
-
-Then provide:
+4. Select `Body → raw → JSON`.
+5. Enter:
 
 ```json
 {
-  "text": "I am very happy today"
+    "text": "Today is a wonderful day"
 }
 ```
 
-Click **Send** to receive the model prediction.
+6. Click Send to view the prediction response.
 
-## 💻 Streamlit Frontend Setup
+## 💾 Model Persistence
 
-Open another terminal while the FastAPI server is running.
+The trained machine learning components are saved using Joblib.
 
-From the project root:
+| File | Purpose |
+|---|---|
+| `emotion_model.pkl` | Stores the trained classification model |
+| `bow_vectorizer.pkl` | Stores the fitted Bag of Words vectorizer |
+| `reverse_map.pkl` | Maps numerical predictions to emotion labels |
 
-```bash
-streamlit run app.py
-```
+These files allow the backend to load the trained components and generate predictions without retraining the model for every request.
 
-Streamlit will provide a local URL, usually:
+## 📚 Key Learning Outcomes
 
-```text
-http://localhost:8501
-```
+Through this project, I gained practical experience in:
 
-Open the URL in your browser.
+- Understanding NLP fundamentals and text classification.
+- Transforming text data into numerical features using Bag of Words.
+- Training and using machine learning classification models.
+- Saving and loading trained ML models using Joblib.
+- Building REST APIs using FastAPI.
+- Connecting frontend applications with backend APIs.
+- Validating and processing API requests.
+- Building interactive interfaces using Streamlit.
+- Testing REST APIs using Postman.
+- Organizing applications using separate frontend and backend components.
 
-### Complete Setup
+## 🔮 Future Improvements
 
-You need two terminals running simultaneously.
+- Experiment with TF-IDF and transformer-based text representations.
+- Improve classification performance using additional training data.
+- Explore advanced deep learning models for emotion detection.
+- Add sentiment classification alongside emotion detection.
+- Introduce prediction history.
+- Deploy the FastAPI backend independently for better scalability.
+- Add more detailed model evaluation and performance visualizations.
 
-**Terminal 1 — FastAPI Backend**
 
-```bash
-cd backend
-python -m uvicorn main:app --reload
-```
+---
 
-**Terminal 2 — Streamlit Frontend**
+⭐ If you find this project interesting, consider giving the repository a star!
 
-```bash
-streamlit run app.py
-```
-
-The Streamlit application communicates with the FastAPI backend through the `/predict` endpoint.
-
-## 📓 Jupyter Notebook
-
-The `app.ipynb` notebook contains the NLP and machine learning workflow, including model training and saving the trained components.
-
-The trained components are saved as:
-
-```text
-emotion_model.pkl
-bow_vectorizer.pkl
-reverse_map.pkl
-```
-
-These files are then used by the FastAPI backend for making predictions.
-
-## 🔄 Complete Application Architecture
-
-```text
-                  User
-                    │
-                    ▼
-          ┌──────────────────┐
-          │    Streamlit     │
-          │     app.py       │
-          └────────┬─────────┘
-                   │
-                   │ POST /predict
-                   ▼
-          ┌──────────────────┐
-          │     FastAPI      │
-          │    Backend       │
-          └────────┬─────────┘
-                   │
-                   ▼
-          ┌──────────────────┐
-          │ Bag of Words     │
-          │   Vectorizer     │
-          └────────┬─────────┘
-                   │
-                   ▼
-          ┌──────────────────┐
-          │  ML Classifier   │
-          └────────┬─────────┘
-                   │
-                   ▼
-          ┌──────────────────┐
-          │ Emotion +        │
-          │ Probabilities    │
-          └────────┬─────────┘
-                   │
-                   ▼
-          ┌──────────────────┐
-          │    Streamlit     │
-          │  Result Display  │
-          └──────────────────┘
-```
-
-## 🔒 Files Not Committed to Git
-
-The following files and directories should generally remain excluded from version control:
-
-```text
-.venv/
-__pycache__/
-*.pyc
-.env
-```
-
-These should be handled through `.gitignore`.
-
-## 🖥️ Application Screens
-
-The Streamlit interface contains:
-
-1. **EmotionAI Header**
-2. **Text Input Area**
-3. **Analyze Emotion Button**
-4. **Predicted Emotion Card**
-5. **Emotion Icon**
-6. **Confidence Breakdown**
-7. **Probability Progress Bars**
-8. **Backend Connection Error Handling**
-
-## 🚧 Future Improvements
-
-* Integrate Gemini for AI-generated explanations of predictions
-* Add sentiment analysis alongside emotion classification
-* Add conversation/history support
-* Improve model accuracy with additional training data
-* Experiment with TF-IDF and transformer-based embeddings
-* Add model performance visualizations
-* Deploy the FastAPI backend and Streamlit frontend online
-* Add authentication and user-specific prediction history
-
-## ▶️ Running the Complete Application
-
-### Step 1 — Activate Environment
-
-```bash
-source .venv/Scripts/activate
-```
-
-### Step 2 — Start Backend
-
-```bash
-cd backend
-python -m uvicorn main:app --reload
-```
-
-### Step 3 — Start Streamlit
-
-Open another terminal:
-
-```bash
-streamlit run app.py
-```
-
-### Step 4 — Open the Application
-
-Open the Streamlit URL shown in the terminal, usually:
-
-```text
-http://localhost:8501
-```
-
-Enter a sentence and click:
-
-```text
-✨ Analyze Emotion
-```
-
-The application will send the text to the FastAPI backend and display the predicted emotion along with the confidence breakdown.
-
-## 👩‍💻 Author
-
-**Deepti Singh**
-
-GitHub: [@deepti3004](https://github.com/deepti3004)
+*Built with Python, NLP, Scikit-learn, FastAPI, and Streamlit.*
